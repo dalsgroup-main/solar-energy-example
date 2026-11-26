@@ -1,0 +1,132 @@
+{
+  "type": "object",
+  "name": "SiteSettings",
+  "description": "Single record holding the company profile, contact details and website copy.",
+  "properties": {
+    "company_name": {
+      "type": "string",
+      "description": "Full company name"
+    },
+    "short_name": {
+      "type": "string"
+    },
+    "tagline": {
+      "type": "string"
+    },
+    "phone_primary": {
+      "type": "string"
+    },
+    "phone_secondary": {
+      "type": "string"
+    },
+    "whatsapp_number": {
+      "type": "string",
+      "description": "Digits only, with country code"
+    },
+    "email_primary": {
+      "type": "string"
+    },
+    "email_sales": {
+      "type": "string"
+    },
+    "address_line": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "hours": {
+      "type": "string"
+    },
+    "facebook_url": {
+      "type": "string"
+    },
+    "instagram_url": {
+      "type": "string"
+    },
+    "linkedin_url": {
+      "type": "string"
+    },
+    "x_url": {
+      "type": "string"
+    },
+    "hero_headline": {
+      "type": "string"
+    },
+    "hero_subtext": {
+      "type": "string"
+    },
+    "hero_image": {
+      "type": "string"
+    },
+    "intro_heading": {
+      "type": "string"
+    },
+    "intro_body": {
+      "type": "string"
+    },
+    "about_heading": {
+      "type": "string"
+    },
+    "about_body": {
+      "type": "string"
+    },
+    "about_image": {
+      "type": "string"
+    },
+    "maintenance_intro": {
+      "type": "string"
+    },
+    "quote_intro": {
+      "type": "string"
+    },
+    "calculator_intro": {
+      "type": "string"
+    },
+    "backup_hours": {
+      "type": "number"
+    },
+    "usable_capacity_pct": {
+      "type": "number"
+    },
+    "system_efficiency_pct": {
+      "type": "number"
+    },
+    "peak_sun_hours": {
+      "type": "number"
+    },
+    "design_margin_pct": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "currency_symbol": {
+      "type": "string"
+    },
+    "show_demo_content": {
+      "type": "boolean"
+    }
+  },
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

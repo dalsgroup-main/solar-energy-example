@@ -1,0 +1,90 @@
+{
+  "type": "object",
+  "name": "InstallationJob",
+  "description": "An installation job tracked by the operations team.",
+  "properties": {
+    "reference": {
+      "type": "string"
+    },
+    "customer_name": {
+      "type": "string"
+    },
+    "customer_email": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "system_type": {
+      "type": "string"
+    },
+    "equipment": {
+      "type": "string"
+    },
+    "technicians": {
+      "type": "string"
+    },
+    "scheduled_date": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "New request",
+        "Assessment required",
+        "Assessment completed",
+        "Quotation prepared",
+        "Awaiting approval",
+        "Scheduled",
+        "In progress",
+        "Completed",
+        "Cancelled"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "yellow",
+        "purple",
+        "yellow",
+        "blue",
+        "yellow",
+        "green",
+        "red"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    },
+    "completion_notes": {
+      "type": "string"
+    },
+    "quote_request_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "customer_name"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

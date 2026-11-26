@@ -1,0 +1,104 @@
+{
+  "type": "object",
+  "name": "Quotation",
+  "description": "A priced quotation prepared for a customer.",
+  "properties": {
+    "reference": {
+      "type": "string"
+    },
+    "quote_request_id": {
+      "type": "string"
+    },
+    "customer_name": {
+      "type": "string"
+    },
+    "customer_email": {
+      "type": "string"
+    },
+    "customer_phone": {
+      "type": "string"
+    },
+    "site_address": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "labour_total": {
+      "type": "number"
+    },
+    "subtotal": {
+      "type": "number"
+    },
+    "tax_rate": {
+      "type": "number"
+    },
+    "tax_total": {
+      "type": "number"
+    },
+    "total": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "terms": {
+      "type": "string"
+    },
+    "valid_until": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Draft",
+        "Under review",
+        "Prepared",
+        "Sent",
+        "Accepted",
+        "Rejected",
+        "Expired"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "blue",
+        "blue",
+        "green",
+        "red",
+        "red"
+      ]
+    }
+  },
+  "required": [
+    "customer_name"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "type": "object",
+  "name": "SolarSolution",
+  "description": "A solar or renewable energy solution offered by the company.",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL slug, unique"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Residential",
+        "Commercial",
+        "Agricultural",
+        "Specialized"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "yellow",
+        "purple"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "application": {
+      "type": "string",
+      "description": "Where this solution is intended to be used"
+    },
+    "configurations": {
+      "type": "string",
+      "description": "Available system configurations, one per line"
+    },
+    "technical_info": {
+      "type": "string"
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "related_products": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "featured": {
+      "type": "boolean"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "published",
+        "draft"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ]
+    },
+    "sort_order": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "name",
+    "slug"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "published"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

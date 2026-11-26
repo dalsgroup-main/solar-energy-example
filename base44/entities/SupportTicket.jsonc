@@ -1,0 +1,125 @@
+{
+  "type": "object",
+  "name": "SupportTicket",
+  "description": "An after-sales support or maintenance request raised by a customer.",
+  "properties": {
+    "reference": {
+      "type": "string"
+    },
+    "customer_name": {
+      "type": "string"
+    },
+    "customer_email": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "related_product": {
+      "type": "string"
+    },
+    "related_installation": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Equipment fault",
+        "Inverter problem",
+        "Battery concern",
+        "Performance concern",
+        "Installation issue",
+        "Maintenance request",
+        "Warranty enquiry",
+        "General enquiry"
+      ],
+      "enumColors": [
+        "red",
+        "red",
+        "yellow",
+        "yellow",
+        "blue",
+        "blue",
+        "purple",
+        "gray"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "Low",
+        "Normal",
+        "High",
+        "Urgent"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "yellow",
+        "red"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Open",
+        "Under review",
+        "Awaiting customer",
+        "Technician assigned",
+        "In progress",
+        "Resolved",
+        "Closed"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "yellow",
+        "purple",
+        "yellow",
+        "green",
+        "gray"
+      ]
+    },
+    "assigned_to": {
+      "type": "string"
+    },
+    "internal_notes": {
+      "type": "string"
+    },
+    "resolution": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "customer_name",
+    "description"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

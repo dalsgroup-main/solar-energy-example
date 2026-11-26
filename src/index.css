@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* The Precision Grid — warm chalk, obsidian green, burnished gold */
+    --background: 60 17% 97%;
+    --foreground: 154 24% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 154 24% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 154 24% 13%;
+    --primary: 154 24% 13%;
+    --primary-foreground: 60 17% 97%;
+    --secondary: 60 12% 93%;
+    --secondary-foreground: 154 24% 13%;
+    --muted: 60 10% 94%;
+    --muted-foreground: 0 0% 29%;
+    --accent: 41 73% 58%;
+    --accent-foreground: 154 24% 13%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 154 10% 87%;
+    --input: 154 10% 82%;
+    --ring: 41 73% 58%;
+    --radius: 0.25rem;
+
+    --chalk: 60 17% 97%;
+    --forest: 154 24% 13%;
+    --gold: 41 73% 58%;
+    --graphite: 0 0% 29%;
+
+    --font-heading: "Syne", "Trebuchet MS", sans-serif;
+    --font-body: "Inter Tight", "Segoe UI", sans-serif;
+    --font-display: "Syne", "Trebuchet MS", sans-serif;
+    --font-mono: "Inter Tight", sans-serif;
+
+    --chart-1: 154 24% 26%;
+    --chart-2: 41 73% 58%;
+    --chart-3: 154 24% 45%;
+    --chart-4: 41 45% 70%;
+    --chart-5: 0 0% 29%;
+
+    --sidebar-background: 154 24% 11%;
+    --sidebar-foreground: 60 17% 95%;
+    --sidebar-primary: 41 73% 58%;
+    --sidebar-primary-foreground: 154 24% 13%;
+    --sidebar-accent: 154 20% 18%;
+    --sidebar-accent-foreground: 60 17% 97%;
+    --sidebar-border: 154 18% 20%;
+    --sidebar-ring: 41 73% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading tracking-tight;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: hsl(var(--gold) / 0.35);
+  }
+}
+
+@layer utilities {
+  .label-caps {
+    @apply text-[11px] font-semibold uppercase tracking-[0.22em];
+  }
+
+  .display-xl {
+    @apply font-display font-semibold leading-[0.98] tracking-[-0.02em];
+  }
+
+  .rule-gold {
+    background: linear-gradient(90deg, hsl(var(--gold)) 0%, hsl(var(--gold) / 0.15) 100%);
+  }
+
+  .grid-cells {
+    background-image:
+      linear-gradient(to right, hsl(var(--forest) / 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--forest) / 0.07) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .frost {
+    backdrop-filter: blur(18px) saturate(140%);
+    background: hsl(var(--chalk) / 0.82);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}

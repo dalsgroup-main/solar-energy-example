@@ -1,0 +1,95 @@
+{
+  "type": "object",
+  "name": "SolarProject",
+  "description": "A completed installation shown in the public portfolio.",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Residential",
+        "Commercial",
+        "Agricultural",
+        "Specialized"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "yellow",
+        "purple"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "system_type": {
+      "type": "string"
+    },
+    "capacity_kwp": {
+      "type": "string"
+    },
+    "equipment": {
+      "type": "string"
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "completion_date": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "published",
+        "draft"
+      ],
+      "enumColors": [
+        "green",
+        "gray"
+      ]
+    },
+    "is_demo": {
+      "type": "boolean"
+    },
+    "sort_order": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "published"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

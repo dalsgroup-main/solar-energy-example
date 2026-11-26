@@ -1,0 +1,123 @@
+{
+  "type": "object",
+  "name": "QuoteRequest",
+  "description": "A solar assessment or quotation enquiry submitted from the website.",
+  "properties": {
+    "reference": {
+      "type": "string",
+      "description": "Unique enquiry reference"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "company_name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "property_type": {
+      "type": "string"
+    },
+    "service_type": {
+      "type": "string"
+    },
+    "power_arrangement": {
+      "type": "string"
+    },
+    "grid_availability": {
+      "type": "string"
+    },
+    "existing_equipment": {
+      "type": "string"
+    },
+    "required_capacity": {
+      "type": "string"
+    },
+    "preferred_equipment": {
+      "type": "string"
+    },
+    "timeframe": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Exact selected products"
+    },
+    "calculator": {
+      "type": "object",
+      "description": "Calculator snapshot if supplied"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "New",
+        "Assessment required",
+        "Assessment completed",
+        "Quotation prepared",
+        "Awaiting approval",
+        "Won",
+        "Lost"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "yellow",
+        "purple",
+        "yellow",
+        "green",
+        "red"
+      ]
+    },
+    "assigned_to": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "internal_notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "full_name",
+    "email"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
